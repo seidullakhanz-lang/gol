@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Цифрлық сауаттылық ойыны</title>
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#f6fbff,#eef7ff);
+      color:#1f2937;
+    }
+    .container{
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .card{
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 8px 25px rgba(0,0,0,.08);
+      padding:24px;
+      margin-bottom:20px;
+      border:2px solid #e5eef8;
+    }
+    h1{
+      text-align:center;
+      margin:0 0 10px;
+      font-size:32px;
+      color:#2563eb;
+    }
+    .subtitle{
+      text-align:center;
+      margin-bottom:20px;
+      font-size:18px;
+      color:#475569;
+    }
+    .stage-title{
+      font-size:24px;
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+    .task{
+      background:#f8fbff;
+      border:1px solid #dbeafe;
+      border-radius:16px;
+      padding:16px;
+      margin-top:14px;
+    }
+    .question{
+      font-size:18px;
+      margin-bottom:12px;
+      font-weight:600;
+    }
+    .options{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:12px;
+      padding:12px 16px;
+      font-size:16px;
+      transition:.2s;
+    }
+    .option{
+      background:#e0f2fe;
+      color:#0f172a;
+    }
+    .option:hover{
+      transform:translateY(-1px);
+      background:#bae6fd;
+    }
+    .next{
+      background:#2563eb;
+      color:white;
+      margin-top:16px;
+      display:none;
+    }
+    .next:hover{
+      background:#1d4ed8;
+    }
+    .feedback{
+      margin-top:12px;
+      font-weight:700;
+      min-height:24px;
+    }
+    .correct{ color:#15803d; }
+    .wrong{ color:#dc2626; }
+    .hidden{ display:none; }
+
+    .input-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:10px;
+    }
+    input[type="text"]{
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #cbd5e1;
+      font-size:16px;
+      min-width: 220px;
+    }
+    .check{
+      background:#16a34a;
+      color:white;
+    }
+    .check:hover{
+      background:#15803d;
+    }
+
+    .progress{
+      height:12px;
+      background:#e2e8f0;
+      border-radius:999px;
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#60a5fa,#2563eb);
+      transition:width .3s;
+    }
+
+    .finish{
+      text-align:center;
+      font-size:22px;
+      font-weight:700;
+      color:#2563eb;
+      padding:20px 10px;
+    }
+    .small{
+      font-size:14px;
+      color:#64748b;
+      margin-top:6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Цифрлық сауаттылық</h1>
+      <div class="subtitle">3 кезеңнен тұратын қызықты ойын</div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="small" id="stepText">1-кезең: Құрылғыларды таны</div>
+    </div>
+
+    <!-- 1-КЕЗЕҢ -->
+    <div class="card" id="stage1">
+      <div class="stage-title">1-кезең. Құрылғыны тап</div>
+
+      <div class="task">
+        <div class="question">1) Экран қалай аталады?</div>
+        <div class="options">
+          <button class="option" data-stage="1" data-q="1" data-answer="Монитор">Монитор</button>
+          <button class="option" data-stage="1" data-q="1" data-answer="Дәптер">Дәптер</button>
+          <button class="option" data-stage="1" data-q="1" data-answer="Қалам">Қалам</button>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="question">2) Мәтін теруге не керек?</div>
+        <div class="options">
+          <button class="option" data-stage="1" data-q="2" data-answer="Пернетақта">Пернетақта</button>
+          <button class="option" data-stage="1" data-q="2" data-answer="Доп">Доп</button>
+          <button class="option" data-stage="1" data-q="2" data-answer="Қасық">Қасық</button>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="question">3) Тышқан не үшін керек?</div>
+        <div class="options">
+          <button class="option" data-stage="1" data-q="3" data-answer="Таңдау">Таңдау</button>
+          <button class="option" data-stage="1" data-q="3" data-answer="Ішу">Ішу</button>
+          <button class="option" data-stage="1" data-q="3" data-answer="Ұйықтау">Ұйықтау</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="fb1"></div>
+      <button class="next" id="next1">2-кезеңге өту</button>
+    </div>
+
+    <!-- 2-КЕЗЕҢ -->
+    <div class="card hidden" id="stage2">
+      <div class="stage-title">2-кезең. Қауіпсіз интернет</div>
+
+      <div class="task">
+        <div class="question">1) Бейтаныс адамға құпия сөз айтуға бола ма?</div>
+        <div class="options">
+          <button class="option" data-stage="2" data-q="1" data-answer="Жоқ">Жоқ</button>
+          <button class="option" data-stage="2" data-q="1" data-answer="Иә">Иә</button>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="question">2) Интернетті ата-анамен бірге қолдану дұрыс па?</div>
+        <div class="options">
+          <button class="option" data-stage="2" data-q="2" data-answer="Иә">Иә</button>
+          <button class="option" data-stage="2" data-q="2" data-answer="Жоқ">Жоқ</button>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="question">3) Күмәнді сілтемені ашу керек пе?</div>
+        <div class="options">
+          <button class="option" data-stage="2" data-q="3" data-answer="Жоқ">Жоқ</button>
+          <button class="option" data-stage="2" data-q="3" data-answer="Иә">Иә</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="fb2"></div>
+      <button class="next" id="next2">3-кезеңге өту</button>
+    </div>
+
+    <!-- 3-КЕЗЕҢ -->
+    <div class="card hidden" id="stage3">
+      <div class="stage-title">3-кезең. Сөзді тап</div>
+
+      <div class="task">
+        <div class="question">1) Құжат сақталатын нәрсе — ______</div>
+        <div class="input-row">
+          <input type="text" id="w1" placeholder="Жауабыңды жаз">
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="question">2) Хабар алмасатын орын — ______</div>
+        <div class="input-row">
+          <input type="text" id="w2" placeholder="Жауабыңды жаз">
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="question">3) Бағдарлама жазуға байланысты сөз — ______</div>
+        <div class="input-row">
+          <input type="text" id="w3" placeholder="Жауабыңды жаз">
+        </div>
+      </div>
+
+      <button class="check" id="check3">Тексеру</button>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="card hidden" id="finishCard">
+      <div class="finish">Жарайсың! Сен 3 кезеңді де аяқтадың 🎉</div>
+      <div style="text-align:center; font-size:18px; margin-top:10px;">
+        Цифрлық сауаттылық бойынша тапсырмаларды өте жақсы орындадың!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let stage1Correct = 0;
+    let stage2Correct = 0;
+    const stage1Ans = {1:"Монитор", 2:"Пернетақта", 3:"Таңдау"};
+    const stage2Ans = {1:"Жоқ", 2:"Иә", 3:"Жоқ"};
+
+    function updateProgress(step){
+      const bar = document.getElementById("bar");
+      bar.style.width = (step * 33.33) + "%";
+    }
+
+    function showStage(num){
+      document.getElementById("stage1").classList.add("hidden");
+      document.getElementById("stage2").classList.add("hidden");
+      document.getElementById("stage3").classList.add("hidden");
+      document.getElementById("finishCard").classList.add("hidden");
+
+      document.getElementById("stage" + num).classList.remove("hidden");
+      document.getElementById("stepText").textContent =
+        num === 1 ? "1-кезең: Құрылғыларды таны" :
+        num === 2 ? "2-кезең: Қауіпсіз интернет" :
+        "3-кезең: Сөзді тап";
+
+      updateProgress(num - 1);
+    }
+
+    // Stage 1
+    document.querySelectorAll('#stage1 .option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.q;
+        const ans = btn.dataset.answer;
+        const fb = document.getElementById("fb1");
+
+        if (ans === stage1Ans[q]) {
+          btn.style.background = "#86efac";
+          fb.textContent = "Дұрыс!";
+          fb.className = "feedback correct";
+          stage1Correct++;
+        } else {
+          btn.style.background = "#fca5a5";
+          fb.textContent = "Қате, қайта ойлан.";
+          fb.className = "feedback wrong";
+        }
+
+        // disable buttons for that question
+        document.querySelectorAll(`#stage1 .option[data-q="${q}"]`).forEach(b => b.disabled = true);
+
+        if (stage1Correct >= 3) {
+          document.getElementById("next1").style.display = "inline-block";
+        }
+      });
+    });
+
+    document.getElementById("next1").addEventListener("click", () => {
+      showStage(2);
+      document.getElementById("next1").style.display = "none";
+      stage1Correct = 3;
+    });
+
+    // Stage 2
+    document.querySelectorAll('#stage2 .option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.q;
+        const ans = btn.dataset.answer;
+        const fb = document.getElementById("fb2");
+
+        if (ans === stage2Ans[q]) {
+          btn.style.background = "#86efac";
+          fb.textContent = "Дұрыс!";
+          fb.className = "feedback correct";
+          stage2Correct++;
+        } else {
+          btn.style.background = "#fca5a5";
+          fb.textContent = "Қате, қауіпсіз жолды таңда.";
+          fb.className = "feedback wrong";
+        }
+
+        document.querySelectorAll(`#stage2 .option[data-q="${q}"]`).forEach(b => b.disabled = true);
+
+        if (stage2Correct >= 3) {
+          document.getElementById("next2").style.display = "inline-block";
+        }
+      });
+    });
+
+    document.getElementById("next2").addEventListener("click", () => {
+      showStage(3);
+      document.getElementById("next2").style.display = "none";
+      updateProgress(2);
+    });
+
+    // Stage 3
+    document.getElementById("check3").addEventListener("click", () => {
+      const a1 = document.getElementById("w1").value.trim().toLowerCase();
+      const a2 = document.getElementById("w2").value.trim().toLowerCase();
+      const a3 = document.getElementById("w3").value.trim().toLowerCase();
+
+      const ok1 = ["файл"].includes(a1);
+      const ok2 = ["чат"].includes(a2);
+      const ok3 = ["код"].includes(a3);
+
+      const fb = document.getElementById("fb3");
+
+      if (ok1 && ok2 && ok3) {
+        fb.textContent = "Жарайсың! Барлығы дұрыс!";
+        fb.className = "feedback correct";
+        document.getElementById("stage3").classList.add("hidden");
+        document.getElementById("finishCard").classList.remove("hidden");
+        updateProgress(3);
+      } else {
+        fb.textContent = "Біреуін қайта тексер: файл, чат, код.";
+        fb.className = "feedback wrong";
+      }
+    });
+  </script>
+</body>
+</html>
